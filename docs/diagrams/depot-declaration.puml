@@ -1,0 +1,24 @@
+@startuml depot-declaration
+' À adapter : séquence fictive
+skinparam backgroundColor white
+title Dépôt d'une déclaration (exemple fictif)
+actor "Contribuable" as C
+participant "Portail web" as W
+participant "API déclaration" as A
+database "Base de données" as D
+participant "Système fiscal" as F
+
+C -> W : Déposer
+W -> A : POST /declarations/{id}/depot
+A -> D : Lire la déclaration et ses dépôts
+D --> A : Déclaration
+alt Limite de dépôts ou délai dépassé
+  A --> W : 409
+  W --> C : Dépôt refusé, motif affiché
+else Dépôt autorisé
+  A -> D : Enregistrer le dépôt
+  A --> W : 200 et quittance
+  W --> C : Quittance
+  A ->> F : Transmettre (asynchrone)
+end
+@enduml

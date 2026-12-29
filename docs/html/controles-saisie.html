@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrôles de saisie (exemple)</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; }
+    .table { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #8888; padding: .5rem; text-align: left; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <!-- À adapter : exemple fictif de page HTML autonome (rapport généré, export, etc.). -->
+  <h1>Contrôles de saisie</h1>
+  <p>Exemple fictif de page HTML autonome, sans dépendance externe.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Code</th><th>Contrôle</th><th>Niveau</th></tr></thead>
+      <tbody>
+        <tr><td>CS-01</td><td>Un montant ne contient que des chiffres.</td><td>Bloquant</td></tr>
+        <tr><td>CS-02</td><td>Une date est comprise dans la période fiscale.</td><td>Bloquant</td></tr>
+        <tr><td>CS-03</td><td>Un revenu salarié est accompagné d'un justificatif.</td><td>Avertissement</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
